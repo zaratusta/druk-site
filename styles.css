@@ -1,0 +1,96 @@
+:root{color-scheme:light;--bg:#f4f3ec;--paper:#fffefa;--ink:#252c23;--muted:#586453;--line:#dce1d4;--accent:#d9efaa;--green:#365323;--error:#a62932}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{width:min(1160px,calc(100% - 32px));margin:auto;padding:30px 0 42px}
+header,.toolbar,.stats,.keyboard-row,.foot{display:flex;align-items:center}
+header,.toolbar,.foot{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.05em;display:flex;align-items:center;gap:9px}
+.mark{display:grid;place-items:center;background:var(--accent);border-radius:8px;width:32px;height:32px;font:700 17px ui-monospace,monospace}
+.switch{background:#e8eade;padding:4px;display:flex;border-radius:11px;gap:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.switch button{border:0;background:transparent;border-radius:8px;padding:7px 12px;color:var(--muted);font-weight:650}
+.switch [aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #25341b20}
+h1{font-size:clamp(38px,7vw,68px);font-weight:650;letter-spacing:normal;line-height:1.12;margin:38px 0 10px}
+.intro{color:var(--muted);margin:0 0 26px}
+.panel{padding:clamp(14px,3vw,26px);background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:0 12px 30px #28391a09}
+.stats{gap:clamp(12px,4vw,36px);margin:0}
+.stats div{display:grid;gap:4px}
+dt{color:var(--muted);font-size:12px}
+dd{margin:0;font:700 clamp(17px,3vw,24px) ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.reset{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 11px;font-size:13px;font-weight:650}
+.reset:hover{background:#eff3e8}
+.typing{position:relative;margin:20px 0 12px;background:#f4f6ed;border:1px solid var(--line);border-radius:12px;cursor:text}
+.typing:focus-within{outline:2px solid #6c854d;outline-offset:2px}
+.prompt{padding:clamp(12px,3vw,24px);font:clamp(16px,3.3vw,25px)/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);margin:0}
+.word{display:inline-block;max-width:100%}
+.typed{color:var(--green)}
+.current{background:var(--accent);color:var(--ink);border-radius:3px;box-shadow:inset 0 -2px #779b47}
+.current.wrong{background:#f8d5d7;color:var(--error);box-shadow:inset 0 -2px var(--error)}
+textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;resize:none;font-size:16px}
+progress{display:block;width:100%;height:6px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#e8ecdf}
+progress::-webkit-progress-bar{background:#e8ecdf}
+progress::-webkit-progress-value{background:#779b47}
+progress::-moz-progress-bar{background:#779b47}
+.foot{color:var(--muted);font-size:12px;margin-top:12px}
+.keyboard-caption{margin:0;color:var(--muted);font-size:12px}
+.keyboard{margin:0 auto;padding:14px 10px;background:#e9ece0;border:1px solid var(--line);border-radius:15px;display:grid;gap:5px}
+.keyboard-row{justify-content:center;gap:clamp(2px,0.7vw,6px)}
+.key{width:min(6.6%,52px);height:clamp(25px,5vw,41px);display:grid;place-items:center;background:var(--paper);border:1px solid #d5dccd;border-radius:6px;box-shadow:0 2px #d5dccd;font:600 clamp(10px,2.4vw,15px) ui-monospace,monospace}
+.key.space{width:42%}
+.key.shift{width:9%}
+.key.next{background:var(--accent);border-color:#a6be81;box-shadow:0 2px #a6be81}
+button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:440px){header{padding-bottom:12px}main{padding-top:17px}h1{margin-top:27px}.switch button{padding-inline:8px}.foot{align-items:flex-start}}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
+.lesson-panel{padding:16px}
+.lesson-panel h2{margin:0;font-size:18px}
+#lesson-count{margin:4px 0 12px;color:var(--muted);font-size:13px}
+.lesson-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;max-height:350px;overflow:auto;padding:2px;scroll-padding:2px}
+.lesson-button{display:flex;align-items:center;gap:6px;min-width:0;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:13px;text-align:left}
+.lesson-preview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-button:hover{background:#eff3e8}
+.lesson-button.completed{background:#e8f1db;color:var(--green)}
+.lesson-button[aria-current=true]{border-color:#779b47;background:var(--accent);box-shadow:inset 0 0 0 1px #779b47}
+.lesson-check{flex:none;font-weight:700}
+@media(max-width:740px){.workspace{grid-template-columns:minmax(0,1fr)}.lesson-list{max-height:270px}}
+.lesson-switch{margin-top:8px}
+.lesson-switch button{flex:1;padding-inline:5px;font-size:13px}
+.line-break .current::before{content:"↵";padding:0 3px}
+
+main{display:flex;flex-direction:column;height:100dvh;min-height:640px;padding-bottom:16px}
+.workspace{flex:1;min-height:0}
+.trainer{display:flex;flex-direction:column;min-height:0;height:100%}
+.trainer>.panel{display:flex;flex-direction:column;min-height:0}
+.toolbar,.foot,progress{flex-shrink:0}
+.typing{min-height:64px;overflow:hidden}
+.prompt{max-height:100%;overflow:auto;overscroll-behavior:contain}
+textarea{pointer-events:none}
+.keyboard-dock{position:sticky;bottom:0;z-index:1;flex-shrink:0;background:var(--bg);padding:8px 0 4px;margin-top:8px}
+.keyboard-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.keyboard[hidden]{display:none}
+@media(max-width:740px){
+  main{height:auto;min-height:0}
+  .workspace{flex:none}
+  .trainer{height:auto}
+  .prompt{max-height:clamp(110px,29dvh,250px)}
+}
+@media(max-height:700px){
+  main{padding-top:12px}
+  h1{margin-top:16px;font-size:clamp(30px,5.5vw,48px)}
+  .intro{margin-bottom:12px}
+  .panel{padding:14px}
+  .keyboard{padding-block:8px}
+  .key{height:clamp(25px,4vh,36px)}
+}
+.typing{display:flex;flex-direction:column}
+.prompt{min-height:0}
+@media(min-width:741px){.workspace{grid-template-rows:minmax(0,1fr)}}
+
+.lesson-actions{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.lesson-actions button{padding:5px 7px;font-size:12px}
+.lesson-actions button:disabled,#clear-progress:disabled{cursor:default;opacity:.55}
+
+.trainer-footer{flex-shrink:0;display:flex;justify-content:flex-end;margin-top:8px}
+.trainer-footer .reset{font-size:12px;padding:5px 8px}
